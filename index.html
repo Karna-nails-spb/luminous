@@ -5,10 +5,11 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>karna.nails — Онлайн-запись и CRM</title>
-  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=portfolio-classic-1">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=bauhaus-preview-20261217">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="app.js?v=production-v10-20261119" defer></script>
+  <script src="design.js?v=bauhaus-preview-20261217" defer></script>
 </head>
 <body>
 <dialog id="adminLoginDialog">
@@ -25,18 +26,73 @@
   <p id="galleryLargeCaption"></p>
 </dialog>
 
-<header>
-  <h1 class="script-font">karna.nails</h1>
-  <p>Студия маникюра • м. Сенная площадь</p>
-  <div id="adminBadge" class="mode-badge hidden">Режим Мастера (Админ)</div>
-  <button class="lock-btn" data-action="toggleAdminMode" title="Вход для мастера">🔒</button>
+<header class="site-header" id="home">
+  <div class="header-inner">
+    <a class="brand-mark" href="#home" aria-label="Karna Nails — на главную"><span>KARNA</span><span>NAILS</span></a>
+    <nav class="site-nav" aria-label="Навигация по сайту">
+      <a href="#home" class="site-nav-link active">Главная</a>
+      <a href="#services" class="site-nav-link">Услуги</a>
+      <a href="#works" class="site-nav-link">Работы</a>
+      <a href="#booking" class="site-nav-link">Запись</a>
+    </nav>
+    <div class="header-actions">
+      <div id="adminBadge" class="mode-badge hidden">Режим мастера</div>
+      <button class="lock-btn" data-action="toggleAdminMode" title="Вход для мастера" aria-label="Вход в режим мастера">
+        <span aria-hidden="true">♙</span><span class="lock-text">Вход мастера</span>
+      </button>
+    </div>
+  </div>
 </header>
 
-<div class="container">
+<main class="container">
 
   <!-- ==================== РЕЖИМ КЛИЕНТА (ОНЛАЙН-ЗАПИСЬ) ==================== -->
-  <div id="clientView">
+<div id="clientView">
+    <section class="hero-shell" aria-label="Karna Nails — студия маникюра">
+      <div class="hero-copy">
+        <span class="hero-kicker"><span class="kicker-line"></span> ГЕОМЕТРИЯ КРАСОТЫ</span>
+        <h2 class="hero-title">KARNA<br>NAILS</h2>
+        <p class="hero-subtitle">СТУДИЯ МАНИКЮРА</p>
+        <span class="hero-rule" aria-hidden="true"></span>
+        <p class="hero-description">Уход за руками<br>в современном стиле.</p>
+        <a class="btn hero-cta" href="#booking"><span aria-hidden="true">▣</span> Записаться онлайн <span class="cta-arrow" aria-hidden="true">↗</span></a>
+        <p class="hero-location">Санкт-Петербург · м. Сенная площадь</p>
+      </div>
+      <div class="hero-art" aria-label="Руки с красным маникюром на геометрическом фоне">
+        <img src="assets/bauhaus-nails.webp" alt="Красный маникюр в геометрическом оформлении" loading="eager">
+      </div>
+    </section>
 
+    <section class="benefits-strip" aria-label="Особенности студии">
+      <div class="benefit"><span class="benefit-symbol" aria-hidden="true">✦</span><span>Аккуратная работа<br>и внимание к деталям</span></div>
+      <div class="benefit"><span class="benefit-symbol" aria-hidden="true">◷</span><span>Удобная<br>онлайн-запись</span></div>
+      <div class="benefit"><span class="benefit-symbol" aria-hidden="true">♡</span><span>Бонусная программа<br>10 щитов</span></div>
+    </section>
+
+    <section id="services" class="section-block services-overview">
+      <div class="section-title-row">
+        <div><p class="section-kicker">01 / НАПРАВЛЕНИЯ</p><h2>Услуги и цены<span class="title-dot">.</span></h2></div>
+        <a class="text-link" href="#booking">Выбрать время <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="services-showcase" id="servicesShowcase" aria-label="Основные услуги"></div>
+    </section>
+
+    <section id="works" class="section-block works-section">
+      <div class="section-title-row">
+        <div><p class="section-kicker">02 / ПОРТФОЛИО</p><h2>Наши работы<span class="title-dot">.</span></h2></div>
+      </div>
+    <div class="card gallery-card hidden" id="clientGalleryCard">
+      <div class="card-title script-font">Примеры наших работ</div>
+      <div class="gallery-grid" id="clientGalleryGrid"></div>
+    </div>
+    </section>
+
+    <section id="booking" class="section-block booking-section">
+      <div class="section-title-row">
+        <div><p class="section-kicker">03 / ОНЛАЙН-ЗАПИСЬ</p><h2>Выберите удобное время<span class="title-dot">.</span></h2></div>
+      </div>
+      <p class="booking-description">Выберите процедуру, дату и свободное время. Подтверждение записи занимает всего несколько шагов.</p>
+      <div class="booking-layout">
     <!-- Шаг 1: Проверка карты лояльности по телефону -->
     <div class="card">
       <div class="card-title script-font">Ваша карта лояльности</div>
@@ -79,14 +135,37 @@
       <button class="btn" data-action="submitClientBooking">Записаться онлайн</button>
     </div>
 
-    <div class="card gallery-card hidden" id="clientGalleryCard">
-      <div class="card-title script-font">Примеры наших работ</div>
-      <div class="gallery-grid" id="clientGalleryGrid"></div>
-    </div>
+      </div>
+    </section>
+    <footer class="site-footer"><strong>KARNA NAILS</strong><span>Студия маникюра · Санкт-Петербург</span><a href="#home">Наверх ↑</a></footer>
   </div>
 
   <!-- ==================== РЕЖИМ АДМИНА (МАСТЕР) ==================== -->
   <div id="adminView" class="hidden">
+    <div class="admin-page-title">
+      <div><p class="section-kicker">KARNA NAILS / ЛИЧНЫЙ КАБИНЕТ</p><h2>Панель мастера<span class="title-dot">.</span></h2><p>Записи, клиенты и управление студией</p></div>
+      <div class="admin-title-art" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="admin-overview" aria-label="Сводка работы студии">
+      <div class="overview-card"><span class="overview-icon" aria-hidden="true">▣</span><p>Записей сегодня</p><strong id="overviewToday">—</strong></div>
+      <div class="overview-card overview-yellow"><span class="overview-icon" aria-hidden="true">♙</span><p>Клиентов в базе</p><strong id="overviewClients">—</strong></div>
+      <div class="overview-card overview-blue"><span class="overview-icon" aria-hidden="true">▤</span><p>Выручка, проведённые визиты</p><strong id="overviewGross">—</strong></div>
+      <div class="overview-card"><span class="overview-icon" aria-hidden="true">▥</span><p>Чистая с процедур</p><strong id="overviewNet">—</strong></div>
+    </div>
+    <div class="admin-workspace">
+      <aside class="admin-sidebar" aria-label="Разделы режима мастера">
+        <p class="sidebar-label">НАВИГАЦИЯ</p>
+    <!-- Нижняя панель навигации Мастера -->
+    <div class="admin-nav">
+      <button class="nav-tab active" data-action="switchAdminTab" data-tab="Schedule">📅<span>Записи</span></button>
+      <button class="nav-tab" data-action="switchAdminTab" data-tab="Clients">🛡️<span>Карты (10)</span></button>
+      <button class="nav-tab" data-action="switchAdminTab" data-tab="Inventory">💅<span>Склад</span></button>
+      <button class="nav-tab" data-action="switchAdminTab" data-tab="Finance">💰<span>Прибыль</span></button>
+      <button class="nav-tab" data-action="switchAdminTab" data-tab="Gallery">📸<span>Фото</span></button>
+    </div>
+      </aside>
+      <div class="admin-main">
+
     <!-- Управление плавающим графиком -->
     <div class="schedule-editor">
       <h3>🗓 Настройка рабочих часов</h3>
@@ -260,17 +339,11 @@
       </div>
     </div>
 
-    <!-- Нижняя панель навигации Мастера -->
-    <div class="admin-nav">
-      <button class="nav-tab active" data-action="switchAdminTab" data-tab="Schedule">📅<span>Записи</span></button>
-      <button class="nav-tab" data-action="switchAdminTab" data-tab="Clients">🛡️<span>Карты (10)</span></button>
-      <button class="nav-tab" data-action="switchAdminTab" data-tab="Inventory">💅<span>Склад</span></button>
-      <button class="nav-tab" data-action="switchAdminTab" data-tab="Finance">💰<span>Прибыль</span></button>
-      <button class="nav-tab" data-action="switchAdminTab" data-tab="Gallery">📸<span>Фото</span></button>
-    </div>
 
-  </div>
-</div>
+      </div><!-- /.admin-main -->
+    </div><!-- /.admin-workspace -->
+  </div><!-- /#adminView -->
+</main>
 
 
 </body>
